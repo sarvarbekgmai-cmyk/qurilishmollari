@@ -1,8 +1,10 @@
 import axios from 'axios';
 
+const baseURL = import.meta.env.VITE_API_BASE_URL || '/api';
+
 const API = axios.create({
-  baseURL: '/api',
-  timeout: 15000,
+  baseURL,
+  timeout: 25000,
 });
 
 // Token qo'shish
