@@ -39,6 +39,15 @@ app.get('/api/health', (req, res) => {
   res.json({ status: 'OK', message: 'Server ishlayapti ✅' });
 });
 
+// React frontend statik fayllarini tarqatish
+const frontendDist = path.join(__dirname, '../frontend/dist');
+app.use(express.static(frontendDist));
+
+// Qolgan barcha yo'llar uchun React index.html ni berish (SPA routing)
+app.get('*', (req, res) => {
+  res.sendFile(path.join(frontendDist, 'index.html'));
+});
+
 // MongoDB connection
 mongoose.connect(process.env.MONGODB_URI)
   .then(() => {
