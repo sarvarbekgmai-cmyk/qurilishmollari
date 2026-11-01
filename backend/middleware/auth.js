@@ -16,7 +16,8 @@ exports.protect = async (req, res, next) => {
       });
     }
     
-    const decoded = jwt.verify(token, process.env.JWT_SECRET);
+    const secret = process.env.JWT_SECRET || 'qurilish-materiallari-super-secret-key-2024';
+    const decoded = jwt.verify(token, secret);
     const user = await User.findById(decoded.id);
     
     if (!user) {
@@ -60,7 +61,8 @@ exports.optionalAuth = async (req, res, next) => {
       token = req.headers.authorization.split(' ')[1];
     }
     if (token) {
-      const decoded = jwt.verify(token, process.env.JWT_SECRET);
+      const secret = process.env.JWT_SECRET || 'qurilish-materiallari-super-secret-key-2024';
+    const decoded = jwt.verify(token, secret);
       req.user = await User.findById(decoded.id);
     }
   } catch (error) {
