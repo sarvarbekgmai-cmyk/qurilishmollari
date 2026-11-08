@@ -143,24 +143,27 @@ export default function Navbar() {
             {/* Language Selector */}
             <div className="relative" ref={langRef}>
               <button
+                type="button"
                 onClick={() => setLangOpen(!langOpen)}
                 className="flex items-center gap-1.5 p-2 rounded-xl text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white hover:bg-gray-100 dark:hover:bg-gray-800 transition-all text-sm font-medium"
+                title="Tilni tanlash"
               >
                 <span>{currentLang.flag}</span>
-                <span className="hidden sm:block">{currentLang.code.toUpperCase()}</span>
+                <span className="hidden sm:inline uppercase">{currentLang.code}</span>
               </button>
               {langOpen && (
-                <div className="absolute right-0 top-full mt-2 w-36 card py-1 z-50 animate-slide-down">
+                <div className="absolute right-0 top-full mt-2 w-36 card py-1 z-50 shadow-lg border border-gray-100 dark:border-gray-800 animate-slide-down">
                   {LANGS.map(lang => (
                     <button
                       key={lang.code}
+                      type="button"
                       onClick={() => handleLangChange(lang.code)}
-                      className={`w-full flex items-center gap-2.5 px-3 py-2 text-sm transition-colors hover:bg-gray-50 dark:hover:bg-gray-700 ${
-                        language === lang.code ? 'text-primary-600 dark:text-primary-400 font-semibold' : 'text-gray-700 dark:text-gray-300'
+                      className={`w-full flex items-center gap-2.5 px-3 py-2 text-sm text-left transition-colors hover:bg-gray-50 dark:hover:bg-gray-700 ${
+                        language === lang.code ? 'text-primary-600 dark:text-primary-400 font-semibold bg-primary-50/50 dark:bg-primary-950/30' : 'text-gray-700 dark:text-gray-300'
                       }`}
                     >
                       <span>{lang.flag}</span>
-                      {lang.label}
+                      <span>{lang.label}</span>
                     </button>
                   ))}
                 </div>

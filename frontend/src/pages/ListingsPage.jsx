@@ -45,16 +45,24 @@ export default function ListingsPage() {
   };
 
   useEffect(() => {
-    fetchListings();
+    const cat = searchParams.get('category');
+    const q = searchParams.get('search');
+    const dt = searchParams.get('dealType');
+    const reg = searchParams.get('region');
+    const p = parseInt(searchParams.get('page')) || 1;
 
-    // URL parametrlarini yangilash
-    const newParams = {};
-    Object.keys(filters).forEach((key) => {
-      if (filters[key] && filters[key] !== 'barchasi') {
-        newParams[key] = filters[key];
-      }
-    });
-    setSearchParams(newParams);
+    setFilters((prev) => ({
+      ...prev,
+      category: cat || 'barchasi',
+      search: q || '',
+      dealType: dt || 'barchasi',
+      region: reg || 'barchasi',
+      page: p,
+    }));
+  }, [searchParams]);
+
+  useEffect(() => {
+    fetchListings();
   }, [filters]);
 
   const handlePageChange = (newPage) => {
