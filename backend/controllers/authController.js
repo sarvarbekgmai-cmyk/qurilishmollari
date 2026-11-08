@@ -124,11 +124,16 @@ exports.getMe = async (req, res) => {
 // Profilni yangilash
 exports.updateProfile = async (req, res) => {
   try {
-    const { name, phone, region, city, language, theme } = req.body;
+    const { name, phone, region, city, language, theme, avatar } = req.body;
+    
+    const updateFields = { name, phone, region, city, language, theme };
+    if (avatar) {
+      updateFields.avatar = avatar;
+    }
     
     const updatedUser = await User.findByIdAndUpdate(
       req.user.id,
-      { name, phone, region, city, language, theme },
+      updateFields,
       { new: true, runValidators: true }
     );
     
