@@ -52,7 +52,7 @@ const seedData = async () => {
     const adminUser = await User.create({
       name: 'Zohidjon (Bosh Admin)',
       email: 'sarvarbekgmai@gmail.com',
-      password: zohid-572,
+      password: zohid_572,
       phone: '+998505719163',
       role: 'admin',
       region: 'Xorazm',
@@ -64,7 +64,7 @@ const seedData = async () => {
     const user2 = await User.create({
       name: 'Jasurbek Yoqubov',
       email: 'jasur@gmail.com',
-      password: jasur-444,
+      password: jasur_444,
       phone: '+998901112233',
       role: 'user',
       region: 'Toshkent shahar',
@@ -74,7 +74,7 @@ const seedData = async () => {
     const user3 = await User.create({
       name: 'Sherzodbek Alimov',
       email: 'sherzod@gmail.com',
-      password: sherzod-000,
+      password: sherzod_000,
       phone: '+998934445566',
       role: 'user',
       region: 'Samarqand',
@@ -84,7 +84,7 @@ const seedData = async () => {
     const user4 = await User.create({
       name: 'Boburjon Komilov',
       email: 'bobur@gmail.com',
-      password: bobur-bbb,
+      password: bobur_bbb,
       phone: '+998917778899',
       role: 'user',
       region: 'Farg\'ona',
