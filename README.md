@@ -49,4 +49,7 @@ cd frontend
 npm install
 npm run dev
 ```
-*Frontend porti: http://localhost:3000 
+*Frontend porti: http://localhost:3000 (yoki terminalda ko'rsatilgan manzil)*
+
+---
+
