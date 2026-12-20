@@ -1,10 +1,43 @@
 const mongoose = require('mongoose');
 const dotenv = require('dotenv');
+const crypto = require('crypto');
 
 dotenv.config();
 
 const User = require('./models/User');
 const Listing = require('./models/Listing');
+
+// ---------------------------------------------------------------
+// XAVFSIZLIK
+// ---------------------------------------------------------------
+
+// 1. Seed production muhitida ishlamasligi kerak (u bazani tozalab yuboradi)
+if (process.env.NODE_ENV === 'production') {
+  console.error('❌ seed.js production muhitida ishlamaydi.');
+  process.exit(1);
+}
+
+// 2. Masofaviy bazaga (masalan MongoDB Atlas, ya'ni jonli sayt bazasi) tasodifan ulanib,
+//    barcha foydalanuvchi va e'lonlarni o'chirib yubormaslik uchun himoya.
+//    Ataylab kerak bo'lsa, .env fayliga ALLOW_REMOTE_SEED=true yozing.
+const dbUri = process.env.MONGODB_URI || '';
+if (dbUri.startsWith('mongodb+srv://') && process.env.ALLOW_REMOTE_SEED !== 'true') {
+  console.error(
+    '❌ MONGODB_URI masofaviy bazaga ulanmoqda. Seed bazadagi barcha foydalanuvchi va e\'lonlarni o\'chiradi.\n' +
+    '   Ataylab kerak bo\'lsa, backend/.env fayliga ALLOW_REMOTE_SEED=true qo\'shing.'
+  );
+  process.exit(1);
+}
+
+// 3. Parollar koddan emas, .env fayldan olinadi.
+//    .env da SEED_ADMIN_PASSWORD / SEED_USER_PASSWORD bo'lmasa, tasodifiy parol yaratiladi.
+const makePassword = () => crypto.randomBytes(12).toString('base64url');
+const adminPasswordFromEnv = Boolean(process.env.SEED_ADMIN_PASSWORD);
+const userPasswordFromEnv = Boolean(process.env.SEED_USER_PASSWORD);
+const ADMIN_PASSWORD = process.env.SEED_ADMIN_PASSWORD || makePassword();
+const USER_PASSWORD = process.env.SEED_USER_PASSWORD || makePassword();
+
+// ---------------------------------------------------------------
 
 const seedData = async () => {
   try {
@@ -19,7 +52,7 @@ const seedData = async () => {
     const adminUser = await User.create({
       name: 'Zohidjon (Bosh Admin)',
       email: 'sarvarbekgmai@gmail.com',
-      password: 'zohid_571',
+      password: zohid-572,
       phone: '+998505719163',
       role: 'admin',
       region: 'Xorazm',
@@ -31,7 +64,7 @@ const seedData = async () => {
     const user2 = await User.create({
       name: 'Jasurbek Yoqubov',
       email: 'jasur@gmail.com',
-      password: 'password123',
+      password: jasur-444,
       phone: '+998901112233',
       role: 'user',
       region: 'Toshkent shahar',
@@ -41,7 +74,7 @@ const seedData = async () => {
     const user3 = await User.create({
       name: 'Sherzodbek Alimov',
       email: 'sherzod@gmail.com',
-      password: 'password123',
+      password: sherzod-000,
       phone: '+998934445566',
       role: 'user',
       region: 'Samarqand',
@@ -51,7 +84,7 @@ const seedData = async () => {
     const user4 = await User.create({
       name: 'Boburjon Komilov',
       email: 'bobur@gmail.com',
-      password: 'password123',
+      password: bobur-bbb,
       phone: '+998917778899',
       role: 'user',
       region: 'Farg\'ona',
@@ -522,7 +555,15 @@ const seedData = async () => {
     await Listing.insertMany(sampleListings);
     console.log('✅ Barcha 26 ta elon va yangi admin ma\'lumotlari muvaffaqiyatli saqlandi!');
     console.log(`Admin Email: ${adminUser.email}`);
-    console.log(`Admin Parol: zohid_571`);
+
+    // Parol faqat tasodifiy yaratilgan bo'lsa terminalga chiqariladi (bir marta ko'rsatiladi, saqlab qo'ying).
+    // .env dan olingan bo'lsa, u allaqachon o'zingizga ma'lum va ekranga chiqarilmaydi.
+    if (!adminPasswordFromEnv) {
+      console.log(`Admin Parol (tasodifiy, faqat hozir ko'rsatiladi): ${ADMIN_PASSWORD}`);
+    }
+    if (!userPasswordFromEnv) {
+      console.log(`Oddiy foydalanuvchilar paroli (tasodifiy, faqat hozir ko'rsatiladi): ${USER_PASSWORD}`);
+    }
     process.exit(0);
   } catch (err) {
     console.error('Xatolik:', err);
