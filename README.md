@@ -53,11 +53,3 @@ npm run dev
 
 ---
 
-## 🔑 Test hisoblari (Seed ma'lumotlari orqali):
-
-- **Admin hisob:**
-  - Email: `admin@buildshare.uz`
-  - Parol: `adminpassword123`
-- **Foydalanuvchi hisob:**
-  - Email: `jahongir@gmail.com`
-  - Parol: `password123`
