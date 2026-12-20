@@ -30,12 +30,17 @@ if (dbUri.startsWith('mongodb+srv://') && process.env.ALLOW_REMOTE_SEED !== 'tru
 }
 
 // 3. Parollar koddan emas, .env fayldan olinadi.
-//    .env da SEED_ADMIN_PASSWORD / SEED_USER_PASSWORD bo'lmasa, tasodifiy parol yaratiladi.
+//    .env da SEED_ADMIN_PASSWORD, SEED_USER1_PASSWORD, SEED_USER2_PASSWORD, SEED_USER3_PASSWORD
+//    bo'sh yoki yo'q bo'lsa, tasodifiy parol yaratiladi.
 const makePassword = () => crypto.randomBytes(12).toString('base64url');
 const adminPasswordFromEnv = Boolean(process.env.SEED_ADMIN_PASSWORD);
-const userPasswordFromEnv = Boolean(process.env.SEED_USER_PASSWORD);
+const user1PasswordFromEnv = Boolean(process.env.SEED_USER1_PASSWORD);
+const user2PasswordFromEnv = Boolean(process.env.SEED_USER2_PASSWORD);
+const user3PasswordFromEnv = Boolean(process.env.SEED_USER3_PASSWORD);
 const ADMIN_PASSWORD = process.env.SEED_ADMIN_PASSWORD || makePassword();
-const USER_PASSWORD = process.env.SEED_USER_PASSWORD || makePassword();
+const USER1_PASSWORD = process.env.SEED_USER1_PASSWORD || makePassword();
+const USER2_PASSWORD = process.env.SEED_USER2_PASSWORD || makePassword();
+const USER3_PASSWORD = process.env.SEED_USER3_PASSWORD || makePassword();
 
 // ---------------------------------------------------------------
 
@@ -52,7 +57,7 @@ const seedData = async () => {
     const adminUser = await User.create({
       name: 'Zohidjon (Bosh Admin)',
       email: 'sarvarbekgmai@gmail.com',
-      password: zohid_572,
+      password: ADMIN_PASSWORD,
       phone: '+998505719163',
       role: 'admin',
       region: 'Xorazm',
@@ -64,7 +69,7 @@ const seedData = async () => {
     const user2 = await User.create({
       name: 'Jasurbek Yoqubov',
       email: 'jasur@gmail.com',
-      password: jasur_444,
+      password: USER1_PASSWORD,
       phone: '+998901112233',
       role: 'user',
       region: 'Toshkent shahar',
@@ -74,7 +79,7 @@ const seedData = async () => {
     const user3 = await User.create({
       name: 'Sherzodbek Alimov',
       email: 'sherzod@gmail.com',
-      password: sherzod_000,
+      password: USER2_PASSWORD,
       phone: '+998934445566',
       role: 'user',
       region: 'Samarqand',
@@ -84,7 +89,7 @@ const seedData = async () => {
     const user4 = await User.create({
       name: 'Boburjon Komilov',
       email: 'bobur@gmail.com',
-      password: bobur_bbb,
+      password: USER3_PASSWORD,
       phone: '+998917778899',
       role: 'user',
       region: 'Farg\'ona',
@@ -561,8 +566,14 @@ const seedData = async () => {
     if (!adminPasswordFromEnv) {
       console.log(`Admin Parol (tasodifiy, faqat hozir ko'rsatiladi): ${ADMIN_PASSWORD}`);
     }
-    if (!userPasswordFromEnv) {
-      console.log(`Oddiy foydalanuvchilar paroli (tasodifiy, faqat hozir ko'rsatiladi): ${USER_PASSWORD}`);
+    if (!user1PasswordFromEnv) {
+      console.log(`jasur@gmail.com paroli (tasodifiy, faqat hozir ko'rsatiladi): ${USER1_PASSWORD}`);
+    }
+    if (!user2PasswordFromEnv) {
+      console.log(`sherzod@gmail.com paroli (tasodifiy, faqat hozir ko'rsatiladi): ${USER2_PASSWORD}`);
+    }
+    if (!user3PasswordFromEnv) {
+      console.log(`bobur@gmail.com paroli (tasodifiy, faqat hozir ko'rsatiladi): ${USER3_PASSWORD}`);
     }
     process.exit(0);
   } catch (err) {
