@@ -49,15 +49,4 @@ cd frontend
 npm install
 npm run dev
 ```
-*Frontend porti: http://localhost:3000 (yoki terminalda ko'rsatilgan manzil)*
-
----
-
-## 🔑 Test hisoblari (Seed ma'lumotlari orqali):
-
-- **Admin hisob:**
-  - Email: `admin@buildshare.uz`
-  - Parol: `adminpassword123`
-- **Foydalanuvchi hisob:**
-  - Email: `jahongir@gmail.com`
-  - Parol: `password123`
+*Frontend porti: http://localhost:3000 

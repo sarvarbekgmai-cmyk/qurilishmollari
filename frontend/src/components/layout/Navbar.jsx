@@ -11,11 +11,26 @@ import useThemeStore from '../../store/themeStore';
 import i18n from '../../utils/i18n';
 import { messagesAPI } from '../../api';
 
+// flagCode: flagcdn.com dagi bayroq kodi (ingliz tili uchun "gb")
 const LANGS = [
-  { code: 'uz', label: "O'zbek", flag: '🇺🇿' },
-  { code: 'ru', label: 'Русский', flag: '🇷🇺' },
-  { code: 'en', label: 'English', flag: '🇬🇧' },
+  { code: 'uz', label: "O'zbek", flag: '🇺🇿', flagCode: 'uz' },
+  { code: 'ru', label: 'Русский', flag: '🇷🇺', flagCode: 'ru' },
+  { code: 'en', label: 'English', flag: '🇬🇧', flagCode: 'gb' },
 ];
+
+// Windows bayroq emojisini chizmaydi (harf bo'lib qoladi), shuning uchun rasm ishlatamiz
+function Flag({ code }) {
+  return (
+    <img
+      src={`https://flagcdn.com/w20/${code}.png`}
+      srcSet={`https://flagcdn.com/w40/${code}.png 2x`}
+      width="20"
+      height="15"
+      alt=""
+      className="inline-block w-5 h-[15px] rounded-sm object-cover shrink-0"
+    />
+  );
+}
 
 export default function Navbar() {
   const { t } = useTranslation();
@@ -91,11 +106,11 @@ export default function Navbar() {
       <div className="page-container">
         <div className="flex items-center justify-between h-16">
           {/* Logo */}
-          <Link to="/" className="flex items-center gap-2.5 group">
+          <Link to="/" className="flex items-center gap-2.5 group shrink-0">
             <div className="w-9 h-9 bg-gradient-to-br from-primary-500 to-accent-500 rounded-xl flex items-center justify-center shadow-md group-hover:shadow-lg transition-shadow">
               <span className="text-white text-lg font-bold">🏗</span>
             </div>
-            <div className="hidden sm:block">
+            <div className="hidden sm:block whitespace-nowrap">
               <span className="font-bold text-gray-900 dark:text-white text-lg">Build</span>
               <span className="font-bold gradient-text text-lg">Share</span>
             </div>
@@ -107,24 +122,27 @@ export default function Navbar() {
               <Link
                 key={to}
                 to={to}
-                className={`flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-medium transition-all duration-200 ${
+                title={label}
+                className={`flex items-center gap-2 px-3 lg:px-4 py-2 rounded-xl text-sm font-medium whitespace-nowrap transition-all duration-200 ${
                   isActive(to)
                     ? 'bg-primary-50 dark:bg-primary-950 text-primary-600 dark:text-primary-400'
                     : 'text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white hover:bg-gray-100 dark:hover:bg-gray-800'
                 }`}
               >
-                <Icon className="w-4 h-4" />
-                {label}
+                <Icon className="w-4 h-4 shrink-0" />
+                {/* Tor ekranda (md) faqat ikonka, keng ekranda (lg) matn ham ko'rinadi */}
+                <span className="hidden lg:inline">{label}</span>
               </Link>
             ))}
 
             {isAuthenticated && (
               <Link
                 to="/create-listing"
-                className="btn-primary text-sm ml-1"
+                title={t('nav.addListing')}
+                className="btn-primary text-sm ml-1 whitespace-nowrap"
               >
-                <FiPlusCircle className="w-4 h-4" />
-                {t('nav.addListing')}
+                <FiPlusCircle className="w-4 h-4 shrink-0" />
+                <span className="hidden lg:inline">{t('nav.addListing')}</span>
               </Link>
             )}
           </div>
@@ -148,7 +166,7 @@ export default function Navbar() {
                 className="flex items-center gap-1.5 p-2 rounded-xl text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white hover:bg-gray-100 dark:hover:bg-gray-800 transition-all text-sm font-medium"
                 title="Tilni tanlash"
               >
-                <span>{currentLang.flag}</span>
+                <Flag code={currentLang.flagCode} />
                 <span className="hidden sm:inline uppercase">{currentLang.code}</span>
               </button>
               {langOpen && (
@@ -162,7 +180,7 @@ export default function Navbar() {
                         language === lang.code ? 'text-primary-600 dark:text-primary-400 font-semibold bg-primary-50/50 dark:bg-primary-950/30' : 'text-gray-700 dark:text-gray-300'
                       }`}
                     >
-                      <span>{lang.flag}</span>
+                      <Flag code={lang.flagCode} />
                       <span>{lang.label}</span>
                     </button>
                   ))}
@@ -250,10 +268,10 @@ export default function Navbar() {
               </>
             ) : (
               <div className="hidden md:flex items-center gap-2">
-                <Link to="/login" className="btn-secondary text-sm py-2">
+                <Link to="/login" className="btn-secondary text-sm py-2 whitespace-nowrap">
                   {t('nav.login')}
                 </Link>
-                <Link to="/register" className="btn-primary text-sm py-2">
+                <Link to="/register" className="btn-primary text-sm py-2 whitespace-nowrap">
                   {t('nav.register')}
                 </Link>
               </div>
